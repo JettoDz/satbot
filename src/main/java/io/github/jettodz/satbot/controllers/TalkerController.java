@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.github.jettodz.satbot.services.TalkerService;
+import io.github.jettodz.satbot.util.Logging;
 
 /**
  * Endpoint para acceder a las funcionalidades del bot. 
@@ -27,7 +28,7 @@ import io.github.jettodz.satbot.services.TalkerService;
  * @since 0.0.1
  */
 @RestController
-public abstract class TalkerController {
+public class TalkerController implements Logging {
     
     @Autowired
     private TalkerService<ChromeDriver> chrome;
@@ -59,7 +60,7 @@ public abstract class TalkerController {
             chrome.clear(folio); 
             return ResponseEntity.ok().body("Recursos limpiados @" + folio);
         } catch (IOException e) {
-            e.printStackTrace(System.err);
+        	logError(e);
             return ResponseEntity.internalServerError().body("Error al limpiar recursos");
         }
     }
