@@ -30,10 +30,13 @@ import io.github.jettodz.satbot.util.Logging;
 @RestController
 public class TalkerController implements Logging {
     
-    @Autowired
     private TalkerService<ChromeDriver> chrome;
-    @Autowired
     private TalkerService<FirefoxDriver> firefox;
+
+    public TalkerController(TalkerService<ChromeDriver> chrome, TalkerService<FirefoxDriver> firefox) {
+        this.chrome = chrome;
+        this.firefox = firefox;
+    }
 
     @GetMapping("/{browser}/oneByOne")
     public ResponseEntity<String> oneByOne(@PathVariable String browser, @RequestParam String year, @RequestParam String month) {
