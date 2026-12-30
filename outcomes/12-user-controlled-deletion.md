@@ -1,5 +1,7 @@
 # User-controlled deletion
 
+**Status:** Not started
+
 ## Outcome
 
 A user can explicitly delete retained source files and associated parsed records, with deletion behavior documented and verifiable.

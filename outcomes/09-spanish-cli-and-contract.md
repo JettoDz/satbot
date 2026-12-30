@@ -1,5 +1,7 @@
 # Spanish CLI and stable public contract
 
+**Status:** Not started
+
 ## Outcome
 
 The initial local MVP is accessible through a Spanish CLI/library contract using consistent Mexican fiscal vocabulary and stable machine-readable import/result behavior.

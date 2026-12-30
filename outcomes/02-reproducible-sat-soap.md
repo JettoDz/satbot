@@ -1,5 +1,7 @@
 # Reproducible official-SAT SOAP integration
 
+**Status:** Not started
+
 ## Outcome
 
 Apache CXF and pinned official-SAT WSDL contracts provide a reproducible SOAP client path for authentication, request, verification, and package download.

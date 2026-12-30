@@ -1,5 +1,7 @@
 # Security and dependency baseline
 
+**Status:** Not started
+
 ## Outcome
 
 The build and new SAT integration have an documented dependency and code-security baseline, with actionable findings fixed only within approved build/new-module scope.

@@ -1,5 +1,7 @@
 # Direct SAT request and download flow
 
+**Status:** Not started
+
 ## Outcome
 
 An authorized user can request emitted or received CFDIs for an RFC and period, then authenticate, submit, monitor, and download the official-SAT result without using a third-party provider.

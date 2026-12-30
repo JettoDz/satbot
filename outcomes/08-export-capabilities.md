@@ -1,5 +1,7 @@
 # Original and tabular export
 
+**Status:** Not started
+
 ## Outcome
 
 A user can locate a retained CFDI and export its original XML or export a useful tabular summary of selected records without losing UUID or source-status association.

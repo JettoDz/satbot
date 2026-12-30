@@ -1,5 +1,7 @@
 # Immutable originals and UUID deduplication
 
+**Status:** Not started
+
 ## Outcome
 
 SAT ZIP/XML originals remain unchanged and retrievable, while importing the same CFDI UUID repeatedly or across overlapping periods creates no duplicate finance record.

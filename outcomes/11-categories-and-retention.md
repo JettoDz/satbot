@@ -1,5 +1,7 @@
 # Configurable categories and retention
 
+**Status:** Not started
+
 ## Outcome
 
 Users can assign imported finance records to built-in Mexican categories or custom categories, and configure original-XML retention without ambiguity.

@@ -1,5 +1,7 @@
 # Accurate import lifecycle states
 
+**Status:** Not started
+
 ## Outcome
 
 Every SAT import exposes a truthful lifecycle state: pending, completed, empty, rejected, failed, or expired where the source provides that state.

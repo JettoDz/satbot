@@ -1,5 +1,7 @@
 # e.firma and CFDI privacy
 
+**Status:** Not started
+
 ## Outcome
 
 e.firma private keys, passwords, access tokens, and personal CFDI content remain within the user-controlled runtime and never enter logs, source control, error messages, or repository fixtures.

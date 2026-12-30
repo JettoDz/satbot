@@ -1,5 +1,7 @@
 # Traceable parsed CFDI records
 
+**Status:** Not started
+
 ## Outcome
 
 Parsed finance fields remain traceable to their source XML, and unsupported or invalid documents are identified rather than silently discarded.

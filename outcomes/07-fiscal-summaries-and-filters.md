@@ -1,5 +1,7 @@
 # Fiscal summaries and filters
 
+**Status:** Not started
+
 ## Outcome
 
 The user can browse and filter imported CFDIs and see period, role, counterparty, document-type, status, and category summaries whose totals match independently calculated fixture totals.

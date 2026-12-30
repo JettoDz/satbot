@@ -1,5 +1,7 @@
 # Private-first container deployment
 
+**Status:** Not started
+
 ## Outcome
 
 The local MVP can be run in a user-controlled OCI container with a Compose example, preserving local secrets and source storage without a centrally hosted shared service.
