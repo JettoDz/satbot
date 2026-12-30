@@ -6,7 +6,7 @@ Each outcome tracks its lifecycle in the outcome file with a `Status` line. Use 
 
 ## Outcomes
 
-- [Java 25 and Spring Boot 4 runtime](./01-java25-springboot4.md)
+- [Java 25 and Spring Boot 4 runtime](./01-java25-springboot4.md) — Complete
 - [Reproducible official-SAT SOAP integration](./02-reproducible-sat-soap.md) — Not started
 - [Direct SAT request and download flow](./03-direct-sat-retrieval.md) — Not started
 - [Accurate import lifecycle states](./04-accurate-import-lifecycle.md) — Not started

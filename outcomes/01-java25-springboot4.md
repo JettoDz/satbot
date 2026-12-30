@@ -1,5 +1,7 @@
 # Java 25 and Spring Boot 4 runtime
 
+**Status:** Complete
+
 ## Outcome
 
 The project builds and runs with Java 25 and Spring Boot 4 while every protected Java declaration and legacy Selenium behavior remains unchanged and compilable.
@@ -21,3 +23,11 @@ Given the nature of this task, the protective nature of the legacy code may be a
 - Approved chat decision.
 - PRD assumptions and constraints.
 - `pom.xml` version remains aligned with the project version.
+
+## Completion record
+
+- Pull request: [#2](https://github.com/JettoDz/satbot/pull/2), merged into `main`.
+- Merge commit: `e420cca`.
+- Verification: `.\mvnw.cmd -q clean test` and `.\mvnw.cmd -q package -DskipTests` passed on Java 25.
+- Resolved runtime metadata verified Spring Boot `4.0.0`; Maven Wrapper `3.9.11` and CI use Java `25`.
+- Protected Java sources were not modified; Selenium dependencies were pinned to preserve the legacy APIs required by those sources.
