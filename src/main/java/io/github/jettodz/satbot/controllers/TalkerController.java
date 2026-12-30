@@ -6,7 +6,6 @@ import java.util.UUID;
 
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import io.github.jettodz.satbot.services.TalkerService;
+import io.github.jettodz.satbot.util.Logging;
 
 /**
  * Endpoint para acceder a las funcionalidades del bot. 
@@ -27,12 +27,15 @@ import io.github.jettodz.satbot.services.TalkerService;
  * @since 0.0.1
  */
 @RestController
-public abstract class TalkerController {
+public class TalkerController implements Logging {
     
-    @Autowired
     private TalkerService<ChromeDriver> chrome;
-    @Autowired
     private TalkerService<FirefoxDriver> firefox;
+
+    public TalkerController(TalkerService<ChromeDriver> chrome, TalkerService<FirefoxDriver> firefox) {
+        this.chrome = chrome;
+        this.firefox = firefox;
+    }
 
     @GetMapping("/{browser}/oneByOne")
     public ResponseEntity<String> oneByOne(@PathVariable String browser, @RequestParam String year, @RequestParam String month) {
@@ -59,7 +62,7 @@ public abstract class TalkerController {
             chrome.clear(folio); 
             return ResponseEntity.ok().body("Recursos limpiados @" + folio);
         } catch (IOException e) {
-            e.printStackTrace(System.err);
+        	logError(e);
             return ResponseEntity.internalServerError().body("Error al limpiar recursos");
         }
     }

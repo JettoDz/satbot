@@ -188,7 +188,8 @@ public abstract class TalkerService<T extends RemoteWebDriver> implements Loggin
      * @param year - Cadena de texto con el anio, en formato yyyy
      * @param month - Cadena de texto con el numero del mes sin padding (Para Enero, pasar "1", en lugar de "01")
      */
-    protected void requestForDate(T driver, String year, String month) {
+    protected void requestForDate(T driver, String year, String month) throws WebDriverException {
+    	
         driver.findElement(By.linkText("Consultar Facturas Recibidas")).click();
 
         driver.findElement(By.id("ctl00_MainContent_RdoFechas")).click();
@@ -210,7 +211,7 @@ public abstract class TalkerService<T extends RemoteWebDriver> implements Loggin
      * @param mainWindow - WebHandler de la ventana principal
      * @throws InterruptedException - En caso de que algun hilo muera en los delays
      */
-    protected void multipleDownloads(T driver, String mainWindow) throws InterruptedException {
+    protected void multipleDownloads(T driver, String mainWindow) throws InterruptedException, WebDriverException {
         new WebDriverWait(driver, Duration.ofSeconds(20)).until(ExpectedConditions.presenceOfElementLocated(By.id("seleccionador")));
         logInfo("Descargando facturas individualmente");
         Thread.sleep(200);
@@ -237,7 +238,7 @@ public abstract class TalkerService<T extends RemoteWebDriver> implements Loggin
      * @param webHandle - WebHandle de la ventana emergente
      * @param mainWindow - WebHandle de la ventana principal
      */
-    protected void closeHandleAndSwitchTo(T driver, String webHandle, String mainWindow) {
+    protected void closeHandleAndSwitchTo(T driver, String webHandle, String mainWindow) throws WebDriverException {
         driver.switchTo().window(webHandle);
         driver.close();
         driver.switchTo().window(mainWindow);
