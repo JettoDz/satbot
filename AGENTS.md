@@ -3,12 +3,12 @@
 ## Read before work
 
 1. Read this file, [PRD.md](./PRD.md), and [TODO.md](./TODO.md).
-2. `TODO.md` is a proposal for human review, not an approved task queue. Do not execute its items until a human promotes them into the task queue or explicitly authorizes the work.
+2. `TODO.md` is a proposal for human review, not an approved task queue. Do not execute its items until a human promotes them into the task queue or explicitly authorizes the work. Tasks are available in the [outcomes folder](./outcomes/).
 3. Treat the Java implementation files present at commit `46f2c20a109d72a83294252afbc72475f167a1e8` as the immutable legacy baseline.
 
 ## Branch and pull-request workflow
 
-- Never work directly on `main`. Before editing, verify the worktree and create a dedicated branch from the approved base, such as `feat/<task>-<short-name>` or `fix/<task>-<short-name>`.
+- Never work directly on `main`. Before editing, verify the worktree and create a dedicated branch from the approved base (Usually HEAD), such as `feat/<task>-<short-name>` or `fix/<task>-<short-name>`.
 - Keep each branch focused on one approved task. Push the branch and open a pull request for review; do not merge it, bypass review, or rewrite shared history.
 - Do not overwrite pre-existing work. If the worktree is dirty or the requested change conflicts with existing changes, stop and ask for direction.
 
@@ -32,5 +32,5 @@
 - JavaDocs must be written in Spanish.
 - Follow as example the JavaDocs from the legacy baseline. 
 - Version is to be set as per the `pom.xml` version
-- Methods added by agents that directly target a given feature, fix, or requirement will include the `@category` annotation with the relevant feature, fix, or requirement name (ie, `@category - REQ-001`). This is not necessary for utility methods, and if a method must be changed to accomodate a new feature, that feature/requirement's ID will be appended to the `@category` (ie., `@category - REQ-001, REQ-012, FIX-008`), with the latest change ID last. Changes that do not majorly change the behavior (ie., a FIX that updated from `new` to a factory instanciation) do not need to be appended.
+- Methods added by agents that directly target a given feature, fix, or requirement will include the `@category` annotation with the relevant feature, fix, or requirement name (ie, `@category - REQ-001`). This is not necessary for utility methods, and if a method must be changed to accommodate a new feature, that feature/requirement's ID will be appended to the `@category` (ie., `@category - REQ-001, REQ-012, FIX-008`), with the latest change ID last. Changes that do not majorly change the behavior (ie., a FIX that updated from `new` to a factory instantiation) do not need to be appended.
 - Short methods may skip a JavaDoc if the method signature and code is very easily understood, unless it has a caveat. For example, a setter method that could default to something else on call will require a JavaDoc explaining the default and the rationale; a sorting algorithm or comparator may skip its JavaDoc if internal operations are irrelevant to the need they satisfy.

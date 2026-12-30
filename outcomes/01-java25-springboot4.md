@@ -4,6 +4,10 @@
 
 The project builds and runs with Java 25 and Spring Boot 4 while every protected Java declaration and legacy Selenium behavior remains unchanged and compilable.
 
+Upgrade the Java version first. The Java upgrade may break a clean implementation of the framework or Selenium (ie., in case of dependency to a `javax` package class). Assess first the impact of the Java upgrade and validate if working next on Selenium or SpringBoot is less disruptive, then proceed in the best order possible.
+
+Given the nature of this task, the protective nature of the legacy code may be at risk. If so, prompt for guidance.
+
 ## Evidence
 
 - The Maven build completes with Java 25.
