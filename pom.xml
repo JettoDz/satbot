@@ -34,6 +34,11 @@
 			<version>${cxf.version}</version>
 		</dependency>
 		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 			<exclusions>
@@ -127,6 +132,32 @@
 	<build>
 		<plugins>
 			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy-sat-contracts</id>
+						<phase>process-resources</phase>
+						<goals>
+							<goal>copy-resources</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.outputDirectory}/contracts</outputDirectory>
+							<resources>
+								<resource>
+									<directory>${project.basedir}/contracts</directory>
+									<filtering>false</filtering>
+									<includes>
+										<include>*.wsdl</include>
+										<include>*.xsd</include>
+									</includes>
+								</resource>
+							</resources>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
 				<groupId>org.apache.cxf</groupId>
 				<artifactId>cxf-codegen-plugin</artifactId>
 				<version>${cxf.version}</version>
@@ -142,6 +173,7 @@
 							<wsdlOptions>
 								<wsdlOption>
 									<wsdl>${project.basedir}/contracts/autenticacion.wsdl</wsdl>
+									<wsdlLocation>classpath:contracts/autenticacion.wsdl</wsdlLocation>
 									<packagenames>
 										<packagename>io.github.jettodz.satbot.sat.ws.autenticacion</packagename>
 									</packagenames>
@@ -160,6 +192,7 @@
 							<wsdlOptions>
 								<wsdlOption>
 									<wsdl>${project.basedir}/contracts/solicitud.wsdl</wsdl>
+									<wsdlLocation>classpath:contracts/solicitud.wsdl</wsdlLocation>
 									<packagenames>
 										<packagename>io.github.jettodz.satbot.sat.ws.solicitud</packagename>
 									</packagenames>
@@ -178,6 +211,7 @@
 							<wsdlOptions>
 								<wsdlOption>
 									<wsdl>${project.basedir}/contracts/verificacion.wsdl</wsdl>
+									<wsdlLocation>classpath:contracts/verificacion.wsdl</wsdlLocation>
 									<packagenames>
 										<packagename>io.github.jettodz.satbot.sat.ws.verificacion</packagename>
 									</packagenames>
@@ -191,6 +225,24 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.14.1</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-failsafe-plugin</artifactId>
+				<configuration>
+					<systemPropertyVariables>
+						<satbot.test.jar>${project.build.directory}/${project.build.finalName}.jar</satbot.test.jar>
+						<satbot.test.classes>${project.build.outputDirectory}</satbot.test.classes>
+					</systemPropertyVariables>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>integration-test</goal>
+							<goal>verify</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>

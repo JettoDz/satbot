@@ -3,6 +3,9 @@
 Los contratos de autenticacion, solicitud y verificacion se obtuvieron directamente de los servicios oficiales
 del SAT y se copiaron a este directorio para que la generacion Maven no dependa de red. Las referencias remotas
 de los WSDL se sustituyeron por rutas locales y todos los archivos tienen un resumen SHA-256 fijado abajo.
+Maven empaqueta los WSDL y XSD en `contracts/` dentro del JAR; los clientes generados los buscan en
+el classpath y no dependen de la ruta del repositorio. `mvn verify` comprueba la carga desde un JAR
+copiado fuera del directorio del proyecto.
 
 | Archivo | Origen | SHA-256 |
 |---|---|---|
