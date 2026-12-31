@@ -19,6 +19,10 @@ An authorized user can request emitted or received CFDIs for an RFC and period, 
 - No real e.firma material or personal CFDI payload is used in fixtures or source control.
 - Third-party provider adapters are not included.
 
+## Additional information
+
+- Review blockers for Outcome 02 and Fix 01; Direct SOAP client for the actual download may be necessary.
+
 ## Source
 
 - PRD REQ-001, REQ-002, REQ-011, REQ-012.
