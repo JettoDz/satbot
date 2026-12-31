@@ -11,6 +11,8 @@ These are not an approved task queue. Review scope, dependencies, and privacy ch
 ## SAT XML retrieval
 
 - [ ] Verify and pin the current SAT WSDL contracts for authentication, request, verification, and package download; regenerate the relevant classes from those contracts.
+  - The request service returns a request ID; verification returns package IDs; a separate download service retrieves the packages. See the [SAT manual](./contracts/paquetes-manual.pdf), pages 3 and 7.
+  - The CFDI package-download WSDL returned HTTP 400; this does not establish that its SOAP service is unavailable. For human review: consider a direct SOAP package client based on the documented contract if the WSDL remains unavailable. Test with synthetic responses and validate any live flow separately with authorization. This alternative does not change Outcome 02's current acceptance criteria.
 - [ ] Implement the SAT e.firma authentication and SOAP request → status verification → package download flow additively. New methods may be added to existing classes when they fit without altering pre-existing declarations; otherwise use new service/classes. Test parsing/signature behavior with sanitized fixtures and separately document any required authorized live test.
 - [ ] Preserve the SAT-provided ZIP/XML originals, deduplicate by UUID, surface pending/failure/empty states, and handle retries, package expiry, and cancellation metadata without false success.
 - [ ] Validate that no e.firma material or real XML is logged, committed, or persisted in plaintext; document local storage, export, and deletion behavior.
