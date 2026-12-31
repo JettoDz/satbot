@@ -29,7 +29,10 @@ Una consulta GET a ese endpoint y a sus variantes `?wsdl`, `?singleWsdl` y `?wsd
 respondio HTTP 400 en la validacion de este resultado. Por ello no se debe afirmar que el
 WSDL CFDI esta disponible ni que existe una descarga autentica end-to-end.
 
-El manual PDF incluido fija el contrato documentado de la operacion:
+El manual PDF incluido describe la operacion. El usuario confirmo que es del SAT; el archivo se
+obtuvo de una [copia de terceros](https://ampocdevbuk01a.s3.us-east-1.amazonaws.com/3_WS_Descarga_de_Solicitudes_Exitosas_V1_5_VF_74f66e46ec.pdf)
+y no se verifico independientemente con una fuente oficial.
+El manual no reemplaza el WSDL de CFDI. El documento describe:
 
 - Accion SOAP 1.1: `http://DescargaMasivaTerceros.sat.gob.mx/IDescargaMasivaTercerosService/Descargar`
 - Cabecera HTTP: `Authorization: WRAP access_token="Token"`
