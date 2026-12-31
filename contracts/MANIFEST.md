@@ -25,6 +25,9 @@ copiado fuera del directorio del proyecto.
 
 El endpoint oficial observado para paquetes CFDI es
 `https://cfdidescargamasiva.clouda.sat.gob.mx/DescargaMasivaService.svc`.
+La [lista de URL productivas, version 1.5](https://ampocdevbuk01a.s3.us-east-1.amazonaws.com/0_UR_Ls_WS_Descarga_Masiva_V1_5_VF_33e2cca681.pdf)
+confirma esta URL para CFDI y distingue la URL de retenciones. La copia consultada tiene SHA-256
+`9BCC731344CC31DBC2CD2E0AC83A0DE660793680F3894AEE5E7641C44342A8CC`; no incluye una URL WSDL.
 Una consulta GET a ese endpoint y a sus variantes `?wsdl`, `?singleWsdl` y `?wsdl=wsdl0`
 respondio HTTP 400 en la validacion de este resultado. Por ello no se debe afirmar que el
 WSDL CFDI esta disponible ni que existe una descarga autentica end-to-end.
