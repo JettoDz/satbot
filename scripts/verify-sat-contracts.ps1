@@ -1,0 +1,27 @@
+$root = Join-Path $PSScriptRoot "..\contracts"
+$expected = @{
+    "autenticacion.wsdl" = "A6E1642CCFAA8092735E8D346003D2B84A3BE7D19DE77E231D234A1C5A385297"
+    "autenticacion-wsdl0.wsdl" = "A290528C603792E2A775430086898AAAF8082A631B36513ABEF1814229EF99FB"
+    "autenticacion-xsd0.xsd" = "528AC7B2B4C71E97ECD591BBB7C326F3DC7A3456EC29CDE3A98B2F8DE2EE8CC7"
+    "autenticacion-xsd1.xsd" = "CFF6937E7A1ED4A816EE6CB8525D75C041FF3244D8CA6100F031D20F689A521A"
+    "solicitud.wsdl" = "1233C5AAEC2E7AB7C84117F2BDD2FA9DAD5546B95D1A89278B97114994423561"
+    "solicitud-xsd0.xsd" = "4AC200D2A311EC97A2A771CCE9A957F34F34ED68A9E952B75B72027D1FF837A3"
+    "solicitud-xsd1.xsd" = "073F18316D737776B4A415E90AE93AC7098032B1ECE2AC375536100DF6707F62"
+    "verificacion.wsdl" = "41C30D175AC6A447923216AF0091041EF184C72511003ED9B37B3177740299D1"
+    "verificacion-xsd0.xsd" = "77C0E9B96E665E1A44B9A91D7DD869F60713F5AB651FC09F354CA8C1D606E5DD"
+    "verificacion-xsd1.xsd" = "073F18316D737776B4A415E90AE93AC7098032B1ECE2AC375536100DF6707F62"
+    "paquetes-manual.pdf" = "8E9DE4220D90F91DED80A84D891F9088EC64262E722891B1EF50190C5CCC81F1"
+}
+
+foreach ($name in $expected.Keys) {
+    $path = Join-Path $root $name
+    if (-not (Test-Path $path)) {
+        throw "Contrato faltante: $name"
+    }
+    $actual = (Get-FileHash -Algorithm SHA256 -Path $path).Hash
+    if ($actual -ne $expected[$name]) {
+        throw "SHA-256 distinto para $name"
+    }
+}
+
+Write-Host "Contratos SAT verificados."

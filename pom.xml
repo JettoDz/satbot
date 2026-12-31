@@ -20,8 +20,19 @@
 		<java.version>25</java.version>
 		<maven.compiler.release>25</maven.compiler.release>
 		<project.url>https://github.com/JettoDz/satbot</project.url>
+		<cxf.version>4.1.4</cxf.version>
 	</properties>
 	<dependencies>
+		<dependency>
+			<groupId>org.apache.cxf</groupId>
+			<artifactId>cxf-rt-frontend-jaxws</artifactId>
+			<version>${cxf.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.cxf</groupId>
+			<artifactId>cxf-rt-transports-http</artifactId>
+			<version>${cxf.version}</version>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
@@ -115,6 +126,67 @@
 	
 	<build>
 		<plugins>
+			<plugin>
+				<groupId>org.apache.cxf</groupId>
+				<artifactId>cxf-codegen-plugin</artifactId>
+				<version>${cxf.version}</version>
+				<executions>
+					<execution>
+						<id>generate-sat-authentication-client</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>wsdl2java</goal>
+						</goals>
+						<configuration>
+							<sourceRoot>${project.build.directory}/generated-sources/cxf/autenticacion</sourceRoot>
+							<wsdlOptions>
+								<wsdlOption>
+									<wsdl>${project.basedir}/contracts/autenticacion.wsdl</wsdl>
+									<packagenames>
+										<packagename>io.github.jettodz.satbot.sat.ws.autenticacion</packagename>
+									</packagenames>
+								</wsdlOption>
+							</wsdlOptions>
+						</configuration>
+					</execution>
+					<execution>
+						<id>generate-sat-request-client</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>wsdl2java</goal>
+						</goals>
+						<configuration>
+							<sourceRoot>${project.build.directory}/generated-sources/cxf/solicitud</sourceRoot>
+							<wsdlOptions>
+								<wsdlOption>
+									<wsdl>${project.basedir}/contracts/solicitud.wsdl</wsdl>
+									<packagenames>
+										<packagename>io.github.jettodz.satbot.sat.ws.solicitud</packagename>
+									</packagenames>
+								</wsdlOption>
+							</wsdlOptions>
+						</configuration>
+					</execution>
+					<execution>
+						<id>generate-sat-verification-client</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>wsdl2java</goal>
+						</goals>
+						<configuration>
+							<sourceRoot>${project.build.directory}/generated-sources/cxf/verificacion</sourceRoot>
+							<wsdlOptions>
+								<wsdlOption>
+									<wsdl>${project.basedir}/contracts/verificacion.wsdl</wsdl>
+									<packagenames>
+										<packagename>io.github.jettodz.satbot.sat.ws.verificacion</packagename>
+									</packagenames>
+								</wsdlOption>
+							</wsdlOptions>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
