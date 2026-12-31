@@ -20,6 +20,14 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * Verifica la portabilidad de los clientes SOAP del SAT desde un JAR copiado fuera del proyecto.
+ * La prueba pasa si los WSDL de autenticación, solicitud y verificación se cargan desde ese JAR
+ * y se crean sus puertos. Falla si faltan los WSDL, se cargan desde otra ubicación, no se pueden
+ * crear los puertos o el proceso excede el tiempo límite. No verifica una descarga autenticada real.
+ *
+ * @since 0.0.2
+ */
 class SatClientsPortableIT {
     @Test
     void loadsClientsFromJarOutsideCheckout(@TempDir Path directory) throws Exception {
